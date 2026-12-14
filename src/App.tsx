@@ -33,7 +33,7 @@ function AppRoutes() {
     <Suspense fallback={<Loading />}>
       <Routes>
         <Route path="/" element={<LoginPage onSignIn={(remember) => { setSignedIn(true, remember); navigate('/app') }} />} />
-        <Route path="/register" element={<Register onRegistered={() => { setSignedIn(true); window.location.assign('/app') }} />} />
+        <Route path="/register" element={<Register onRegistered={() => { setSignedIn(true); window.location.assign(import.meta.env.BASE_URL + 'app') }} />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/terms" element={<LegalPage kind="terms" />} />
         <Route path="/privacy" element={<LegalPage kind="privacy" />} />
@@ -51,7 +51,7 @@ function AppRoutes() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <AppRoutes />
       </BrowserRouter>
     </ErrorBoundary>

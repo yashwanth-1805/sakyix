@@ -75,5 +75,5 @@ export default function DashboardApp(props: DashboardAppProps) {
   const inRouter = useInRouterContext()
   const [routerProps] = useState(props)
   if (inRouter) return <DashboardRoutes {...routerProps} />
-  return <BrowserRouter><DashboardRoutes {...routerProps} /></BrowserRouter>
+  return <BrowserRouter basename={import.meta.env.BASE_URL}><DashboardRoutes {...routerProps} /></BrowserRouter>
 }

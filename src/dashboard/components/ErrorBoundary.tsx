@@ -19,7 +19,7 @@ export default class ErrorBoundary extends Component<Props, State> {
         <span>Your data is safe. Try again, or go back to the dashboard.</span>
         <div style={{ display: "flex", gap: 10, justifyContent: "center", marginTop: 12 }}>
           <button className="button secondary" onClick={() => this.setState({ failed: false })}>Try again</button>
-          <a className="button primary" href="/app">Back to dashboard</a>
+          <a className="button primary" href={import.meta.env.BASE_URL + "app"}>Back to dashboard</a>
         </div>
       </div>
     )
