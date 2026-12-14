@@ -1,0 +1,10 @@
+{
+  "description": "A student networking dashboard for discovering peers and mentors, joining communities, tracking connections, and managing guidance sessions.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
