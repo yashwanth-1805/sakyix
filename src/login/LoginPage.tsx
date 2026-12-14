@@ -100,7 +100,6 @@ function Intro({ image, missing }: { image: boolean; missing: () => void }) {
     </div>
     <div className="absolute inset-x-0 bottom-[max(1.4rem,env(safe-area-inset-bottom))] flex items-end justify-between gap-6 px-6 sm:px-12">
       <div aria-hidden="true" className="mb-2 flex w-[min(32vw,160px)] flex-col gap-2.5">
-        <span className="text-xs tracking-[.2em] text-muted">INTRO SEQUENCE</span><div className="h-px w-full bg-line-strong"><div className="h-full origin-left bg-brand motion-safe:animate-[progress_3.5s_linear_both]" /></div>
       </div>
     </div>
   </section>
