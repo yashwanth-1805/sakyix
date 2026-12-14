@@ -192,6 +192,7 @@ export default function LoginPage({ onSignIn }: { onSignIn?: (remember: boolean)
         <p className="text-sm font-medium tracking-[.10em] text-muted uppercase">© {new Date().getFullYear()} SAKYIX</p>
       </footer>
     </div>
+    <button type="button" onClick={() => setIntro(true)} className="fixed bottom-4 right-4 z-10 rounded-full border border-line-strong bg-page px-4 py-2 text-xs text-muted">Replay intro</button>
     {intro && <Intro image={image} missing={missing} />}
   </div>
 }
