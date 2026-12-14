@@ -1,0 +1,10 @@
+import { useState } from "react"
+import { Paperclip } from "lucide-react"
+import { people, postTitles, students } from "../data/pages"
+import { Field, PageHeader, Tabs, Toast } from "../components/PageKit"
+import { tags } from "./shared"
+
+export function QuestionsPage() {
+  const [tab,setTab]=useState("All"),[submitted,setSubmitted]=useState(false)
+  return <div className="feature-page"><PageHeader eyebrow="PEER LEARNING" title="Ask a question" description="Get thoughtful answers from students and verified mentors."/><div className="question-layout"><section className="card form-card"><h2>Post your question</h2><form className="ui-form" onSubmit={e=>{e.preventDefault();setSubmitted(true)}}><Field label="Title"><input required placeholder="Ask a clear, specific question"/></Field><Field label="Details"><textarea required rows={6} placeholder="Add context and what you have tried"/></Field><Field label="Category"><select><option>Academics</option><option>Career</option><option>Examinations</option><option>Projects</option></select></Field><Field label="Tags"><input placeholder="e.g. DSA, placements"/></Field><label className="file-button"><Paperclip/>Attach file<input type="file" hidden/></label><label className="toggle-row"><span>Post anonymously</span><input type="checkbox"/></label><button className="button primary">Publish question</button></form></section><section><Tabs items={["All","Unanswered","My questions"]} active={tab} onChange={setTab}/><div className="question-list">{postTitles.slice(0,4).map((q,i)=><article className="card question-card" key={q}><div><span className="answer-count"><strong>{i*3+2}</strong>answers</span><span className="answer-count"><strong>{i*7+8}</strong>upvotes</span></div><section><span className="status-badge">Answered</span><h3>{q}?</h3><p>Asked by {people[i]} · {i+1}h ago</p>{tags(["Student advice","Academics"])}</section></article>)}</div></section></div>{submitted&&<Toast message="Your question was published" onDone={()=>setSubmitted(false)}/>}</div>
+}
