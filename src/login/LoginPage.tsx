@@ -110,7 +110,7 @@ function hasPlayed() {
 }
 
 export default function LoginPage({ onSignIn }: { onSignIn?: (remember: boolean) => void }) {
-  const [intro, setIntro] = useState(() => !hasPlayed())
+  const [intro, setIntro] = useState(true)
   const [image, setImage] = useState(true)
   const [passwordVisible, setPasswordVisible] = useState(false)
   const [submitted, setSubmitted] = useState(false)
